@@ -1,0 +1,3 @@
+# Git repository URLs for custom Music Assistant providers (one per line).
+https://github.com/StaleLoafOfBread/ma-youtube
+https://github.com/StaleLoafOfBread/ma-beat-sfx
