@@ -126,13 +126,22 @@ class YouTubeProxyProvider(MusicProvider):
 
     async def handle_async_init(self) -> None:
         """Set up the yt-dlp backend and register dynamic HTTP routes."""
+        raw_ttl = self.config.get_value(CONF_CACHE_TTL)
+        raw_enable_cache = self.config.get_value(CONF_ENABLE_FILE_CACHE)
+        raw_max_bytes = self.config.get_value(CONF_CACHE_MAX_BYTES)
         settings = ProxySettings(
             cookies_file=str(self.config.get_value(CONF_COOKIES_FILE) or ""),
             pot_server_url=str(self.config.get_value(CONF_POT_SERVER_URL) or ""),
-            cache_ttl=int(self.config.get_value(CONF_CACHE_TTL)),
-            enable_file_cache=bool(self.config.get_value(CONF_ENABLE_FILE_CACHE)),
+            cache_ttl=int(DEFAULT_CACHE_TTL if raw_ttl is None else raw_ttl),
+            enable_file_cache=bool(
+                DEFAULT_ENABLE_FILE_CACHE
+                if raw_enable_cache is None
+                else raw_enable_cache
+            ),
             cache_dir=str(self.config.get_value(CONF_CACHE_DIR) or DEFAULT_CACHE_DIR),
-            cache_max_bytes=int(self.config.get_value(CONF_CACHE_MAX_BYTES)),
+            cache_max_bytes=int(
+                DEFAULT_CACHE_MAX_BYTES if raw_max_bytes is None else raw_max_bytes
+            ),
         )
         self.backend = YouTubeProxyBackend(settings, self.logger)
         self.routes = YouTubeProxyRoutes(

@@ -42,12 +42,12 @@ class YouTubeProxyRoutes:
         """Register all dynamic routes under ROUTE_PREFIX."""
         routes: list[tuple[str, str, RouteHandler]] = [
             ("GET", f"{ROUTE_PREFIX}/healthz", self.handle_healthz),
-            ("GET", f"{ROUTE_PREFIX}/metadata/{{video_id}}", self.handle_metadata),
-            ("GET", f"{ROUTE_PREFIX}/audio/{{video_id}}", self.handle_audio),
+            ("GET", f"{ROUTE_PREFIX}/metadata/*", self.handle_metadata),
+            ("GET", f"{ROUTE_PREFIX}/audio/*", self.handle_audio),
             ("GET", f"{ROUTE_PREFIX}/stream", self.handle_stream),
             ("GET", f"{ROUTE_PREFIX}/search", self.handle_stream),
             ("GET", f"{ROUTE_PREFIX}/file", self.handle_file),
-            ("GET", f"{ROUTE_PREFIX}/file/{{video_id}}", self.handle_file),
+            ("GET", f"{ROUTE_PREFIX}/file/*", self.handle_file),
         ]
         register_fn = webserver.register_dynamic_route  # type: ignore[attr-defined]
         for method, path, handler in routes:
@@ -71,7 +71,7 @@ class YouTubeProxyRoutes:
 
     async def handle_metadata(self, request: web.Request) -> web.Response:
         """Return normalized metadata JSON for a YouTube video ID."""
-        video_id = request.match_info["video_id"]
+        video_id = request.path.removeprefix(f"{ROUTE_PREFIX}/metadata/").strip("/")
         if not VIDEO_ID_RE.fullmatch(video_id):
             return web.json_response({"error": "Invalid video ID"}, status=400)
         try:
@@ -92,7 +92,7 @@ class YouTubeProxyRoutes:
 
     async def handle_audio(self, request: web.Request) -> web.StreamResponse:
         """Proxy best audio stream bytes with Range support and 403/410 retry."""
-        video_id = request.match_info["video_id"]
+        video_id = request.path.removeprefix(f"{ROUTE_PREFIX}/audio/").strip("/")
         if not VIDEO_ID_RE.fullmatch(video_id):
             return web.Response(status=400, text="Invalid video ID.\n")
 
@@ -163,7 +163,12 @@ class YouTubeProxyRoutes:
 
     async def handle_file(self, request: web.Request) -> web.StreamResponse:
         """Serve a cached full audio file with HTTP 206 byte-range support."""
-        video_id = request.match_info.get("video_id")
+        prefix = f"{ROUTE_PREFIX}/file/"
+        video_id = (
+            request.path.removeprefix(prefix).strip("/")
+            if request.path.startswith(prefix)
+            else ""
+        )
         if not video_id:
             query = request.query.get("q", "").strip()
             if not query:
