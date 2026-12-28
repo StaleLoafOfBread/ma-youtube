@@ -19,9 +19,9 @@ CONF_CACHE_MAX_BYTES = "cache_max_bytes"
 DEFAULT_COOKIES_FILE = ""
 DEFAULT_POT_SERVER_URL = ""
 DEFAULT_CACHE_TTL = 14400
-DEFAULT_ENABLE_FILE_CACHE = True
-DEFAULT_CACHE_DIR = "/data/youtube_proxy_cache"
-DEFAULT_CACHE_MAX_BYTES = 4 * 1024**3  # 4 GiB
+DEFAULT_ENABLE_FILE_CACHE = False
+DEFAULT_CACHE_DIR = "/data/.cache/youtube_proxy"
+DEFAULT_CACHE_MAX_BYTES = 1 * 1024**3  # 1 GiB bounded playback cache
 
 # Cache and streaming parameters
 SEARCH_CACHE_TTL = 3600

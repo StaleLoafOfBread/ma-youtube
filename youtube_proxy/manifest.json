@@ -2,10 +2,11 @@
   "type": "music",
   "domain": "youtube_proxy",
   "name": "YouTube Audio Proxy",
-  "description": "Play YouTube audio in Music Assistant with optional cookies, PO token support, disk caching, and LAN HTTP proxy routes for Home Assistant.",
+  "description": "Play YouTube audio in Music Assistant with optional cookies, PO token support, an opt-in playback cache, and LAN HTTP proxy routes for Home Assistant.",
   "codeowners": ["@StaleLoafOfBread"],
   "stage": "experimental",
   "requirements": ["yt-dlp"],
   "documentation": "https://github.com/StaleLoafOfBread/ma-youtube",
+  "provides": ["track"],
   "multi_instance": false
 }

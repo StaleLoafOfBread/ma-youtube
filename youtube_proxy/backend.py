@@ -13,7 +13,14 @@ from pathlib import Path
 
 import yt_dlp
 
-from .constants import SEARCH_CACHE_TTL, VIDEO_ID_RE
+from .constants import (
+    DEFAULT_CACHE_DIR,
+    DEFAULT_CACHE_MAX_BYTES,
+    DEFAULT_CACHE_TTL,
+    DEFAULT_ENABLE_FILE_CACHE,
+    SEARCH_CACHE_TTL,
+    VIDEO_ID_RE,
+)
 from .helpers import (
     build_media_dict,
     build_ydl_options,
@@ -32,10 +39,10 @@ class ProxySettings:
 
     cookies_file: str = ""
     pot_server_url: str = ""
-    cache_ttl: int = 14400
-    enable_file_cache: bool = True
-    cache_dir: str = "/data/youtube_proxy_cache"
-    cache_max_bytes: int = 4 * 1024**3
+    cache_ttl: int = DEFAULT_CACHE_TTL
+    enable_file_cache: bool = DEFAULT_ENABLE_FILE_CACHE
+    cache_dir: str = DEFAULT_CACHE_DIR
+    cache_max_bytes: int = DEFAULT_CACHE_MAX_BYTES
 
 
 class YouTubeProxyBackend:

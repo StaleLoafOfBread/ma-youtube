@@ -91,14 +91,17 @@ async def get_config_entries(
         ConfigEntry(
             key=CONF_ENABLE_FILE_CACHE,
             type=ConfigEntryType.BOOLEAN,
-            label="Enable /file disk cache",
+            label="Enable temporary playback cache (/file)",
             default_value=DEFAULT_ENABLE_FILE_CACHE,
-            description="Allow the /yt_proxy/file route to cache full audio files locally.",
+            description=(
+                "Opt-in bounded playback-only cache for /yt_proxy/file. "
+                "Oldest entries are evicted automatically when max size is reached."
+            ),
         ),
         ConfigEntry(
             key=CONF_CACHE_DIR,
             type=ConfigEntryType.STRING,
-            label="Disk cache directory",
+            label="Temporary playback cache directory",
             default_value=DEFAULT_CACHE_DIR,
             required=False,
             advanced=True,
@@ -106,7 +109,7 @@ async def get_config_entries(
         ConfigEntry(
             key=CONF_CACHE_MAX_BYTES,
             type=ConfigEntryType.INTEGER,
-            label="Max disk cache size (bytes)",
+            label="Max playback cache size (bytes)",
             default_value=DEFAULT_CACHE_MAX_BYTES,
             advanced=True,
         ),

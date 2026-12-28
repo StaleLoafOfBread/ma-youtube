@@ -1,0 +1,32 @@
+{
+  "manifest": {
+    "name": "YouTube Audio Proxy",
+    "description": "Play YouTube audio in Music Assistant with optional cookies, PO token support, an opt-in playback cache, and LAN HTTP proxy routes for Home Assistant."
+  },
+  "settings": {
+    "cookies_file": {
+      "label": "Cookies file path",
+      "description": "Optional path to a Netscape-format cookies.txt file."
+    },
+    "pot_server_url": {
+      "label": "PO token server URL",
+      "description": "Optional bgutil-ytdlp-pot-provider base URL."
+    },
+    "cache_ttl": {
+      "label": "Stream URL cache TTL (seconds)",
+      "description": "How long to cache resolved stream URLs (clamped to URL expiry)."
+    },
+    "enable_file_cache": {
+      "label": "Enable temporary playback cache (/file)",
+      "description": "Opt-in bounded playback-only cache for /yt_proxy/file. Oldest entries are automatically evicted at the max size limit."
+    },
+    "cache_dir": {
+      "label": "Temporary playback cache directory",
+      "description": "Directory for temporary playback-only cached audio files."
+    },
+    "cache_max_bytes": {
+      "label": "Max playback cache size (bytes)",
+      "description": "Maximum disk size for the temporary playback cache before evicting oldest entries."
+    }
+  }
+}

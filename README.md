@@ -19,9 +19,19 @@ Music Assistant **music** provider (`youtube_proxy`) that combines native YouTub
 | `cookies_file` | `""` | Optional Netscape-format `cookies.txt` path. |
 | `pot_server_url` | `""` | Optional `bgutil-ytdlp-pot-provider` base URL. |
 | `cache_ttl` | `14400` | Stream URL cache TTL in seconds (clamped to URL `expire` minus 60s). |
-| `enable_file_cache` | `true` | Enable `/yt_proxy/file` disk caching. |
-| `cache_dir` | `/data/youtube_proxy_cache` | Directory for cached audio files (advanced). |
-| `cache_max_bytes` | `4294967296` (4 GiB) | Max disk cache size before evicting oldest entries (advanced). |
+| `enable_file_cache` | `false` | Opt-in bounded playback-only cache for `/yt_proxy/file`. |
+| `cache_dir` | `/data/.cache/youtube_proxy` | Directory for temporary playback-only cached audio files (advanced). |
+| `cache_max_bytes` | `1073741824` (1 GiB) | Max playback cache size before evicting oldest entries (advanced). |
+
+## Local Testing (HA Dev Add-on)
+
+An isolated dev-mode Music Assistant add-on (`local_ma_dev`) is configured on Home Assistant to test custom providers without touching production MA:
+
+- **Provider folder**: `\\10.0.0.241\share\ma_dev_providers\<domain>\` (mounted at `/share/ma_dev_providers` inside `local_ma_dev`).
+- **Web UI**: `http://10.0.0.241:18095` (initial setup at `/setup`), or **MA Dev** in the Home Assistant sidebar.
+- **Ports**: `18095` (API/UI) and `18097` (streams), separate from production MA.
+- **Reload after edits**: Copy the updated provider folder into `\\10.0.0.241\share\ma_dev_providers\youtube_proxy\` and restart **Music Assistant (Dev)**.
+- **Test other providers** (like `ma-beat-sfx`): drop its `beat_sfx/` folder into `\\10.0.0.241\share\ma_dev_providers\beat_sfx\` and restart **Music Assistant (Dev)**.
 
 ## Home Assistant Example
 
@@ -33,5 +43,6 @@ http://<MA_HOST>:<MA_PORT>/yt_proxy/stream?q=<title and channel>&start=<seconds>
 
 ## Notes
 
-- Intended for **personal / self-hosted LAN use**; dynamic routes under `/yt_proxy/...` are unauthenticated and `/yt_proxy/file` caches audio locally.
-- If submitting publicly to `music-assistant/community-catalog`, disable or remove persistent `/file` caching.
+- Dynamic routes under `/yt_proxy/...` are unauthenticated for LAN `play_media` automations.
+- The `/yt_proxy/file` route is an opt-in, bounded playback-only cache (disabled by default) that automatically evicts oldest entries at `cache_max_bytes`.
+- Licensed under [Apache-2.0](LICENSE).
